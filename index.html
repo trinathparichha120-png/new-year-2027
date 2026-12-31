@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04132e">
+  <meta name="referrer" content="no-referrer">
+  <title>Happy New Year 2027 ✦ Wishloop</title>
+  <meta name="description" content="Light up the sky for someone you love. Create a personal New Year wish with fireworks, music and a message of your own.">
+  <meta property="og:title" content="A New Year wish for you ✨">
+  <meta property="og:description" content="Open the night sky and celebrate 2027 together.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/art/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/art/star.svg">
+  <link rel="preload" href="assets/art/lettering.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="wishes.js"></script>
+  <script defer src="sky.js"></script>
+  <script defer src="card.js"></script>
+  <script defer src="analytics.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 48 44">
+      <path d="M29 2C30 15 33 17 45 19C32 21 31 24 29 36C27 23 24 21 13 19C25 17 27 15 29 2Z" fill="currentColor"/>
+      <path d="M10 6Q11 13 17 13Q11 14 10 20Q9 14 3 13Q9 12 10 6ZM40 29Q41 34 46 35Q41 36 40 41Q39 36 34 35Q39 34 40 29Z" fill="currentColor"/>
+      <path d="M39 10C51 10 32 29 15 36C-2 43 0 31 14 23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 12 8-12 8z"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><path d="M13 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-7M3 7l8.1 6a1.5 1.5 0 0 0 1.8 0l4.6-3.5"/><path d="M19 1q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z" fill="currentColor"/></symbol>
+    <symbol id="tap" viewBox="0 0 24 24"><path d="M8.5 6a1.65 1.65 0 0 1 3.3 0v5.2a1.65 1.65 0 0 1 3.3 0v1a1.65 1.65 0 0 1 3.3 0v1.1a1.65 1.65 0 0 1 3.3 0V16c0 4-2.4 6-6 6h-2.3a7 7 0 0 1-5.2-2.2L3 14.3q-.8-2.3 2-2l3.5 2.4ZM4.9 8a5.7 5.7 0 1 1 10.5-.4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 7h3q3 0 6 5t6 5h3m-3-3 3 3-3 3M3 17h3q2 0 3-2m6-6q1-2 3-2h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8q1-1 0-2l-3-3q-1-1-2 0ZM14 5l5 5"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-8 20-5-7-7-5Z"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M7.4 20.3 2 22l1.6-5.3A9.9 9.9 0 1 1 7.4 20.3Z"/><path stroke="none" fill="currentColor" d="M8 6.7c-.8 0-1.7 1.4-1.7 2.6 0 3.6 5.3 8.3 8.3 8.1 1.7 0 2.8-1 2.8-2.4 0-.4-2.6-1.8-3-1.7-.6.1-1.1 1.6-1.6 1.3-1.5-.7-3.1-2.1-3.5-3.3-.1-.5 1.1-1.1 1-1.5.1-.4-1-3-1.3-3.1Z"/></symbol>
+  </svg>
+  <div id="scene" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/art/mobile.webp">
+      <img id="horizon" src="assets/art/night.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="sky"></canvas>
+  </div>
+  <div class="page">
+    <header>
+      <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Wishloop</div>
+      <div class="tools">
+        <button id="sound" class="glass" aria-label="Sound" aria-pressed="false">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="soundLabel">Sound off</span>
+        </button>
+        <button id="motion" class="glass circle" aria-label="Pause animation" title="Pause animation"><svg class="icon"><use href="#pause"/></svg></button>
+      </div>
+    </header>
+    <main id="greeting">
+      <h1><img id="titleArt" src="assets/art/lettering.webp" width="1774" height="887" alt="Happy New Year 2027" fetchpriority="high"></h1>
+      <div id="textBlock">
+        <p id="dedication" class="ornament" hidden></p>
+        <p id="message" dir="auto">Here’s to new beginnings, big dreams,<br>and the little moments that matter.</p>
+        <p id="signature" class="ornament" hidden></p>
+      </div>
+      <button id="create" class="primary"><svg class="icon"><use href="#envelope"/></svg><span>Create a wish</span><svg class="icon arrow"><use href="#arrow"/></svg></button>
+      <div id="previewActions" hidden>
+        <button id="edit" class="glass"><svg class="icon"><use href="#pen"/></svg>Edit</button>
+        <button id="shareWish" class="primary"><svg class="icon"><use href="#send"/></svg>Share wish</button>
+      </div>
+      <button id="exitPreview" class="text-button" hidden>Exit preview</button>
+      <noscript>Please enable JavaScript to open or create a personal wish.</noscript>
+    </main>
+    <footer>
+      <button id="launch"><svg class="icon"><use href="#tap"/></svg><span>Tap anywhere for fireworks</span></button>
+      <button id="privacy" hidden>Privacy</button>
+    </footer>
+  </div>
+  <dialog id="maker" aria-labelledby="makeTitle">
+    <div class="sheet">
+      <button type="button" class="close circle" aria-label="Close editor" data-close><svg class="icon"><use href="#close"/></svg></button>
+      <div class="eyebrow"><svg><use href="#mark"/></svg>New Year 2027</div>
+      <h2 id="makeTitle">Create a wish</h2>
+      <form id="compose">
+        <div class="pair">
+          <label>Your name<input id="from" placeholder="Your name" dir="auto" required maxlength="36" autocomplete="given-name"></label>
+          <label>For <small>(optional)</small><input id="to" placeholder="Name or group" dir="auto" maxlength="36" autocomplete="off"></label>
+        </div>
+        <div class="pair">
+          <label>Relationship<select id="relation">
+            <option value="friend">Friend</option><option value="teacher">Teacher</option>
+            <option value="elder">Respected elder</option><option value="family">Family member</option>
+            <option value="partner">Partner</option><option value="general">Group or team</option>
+          </select></label>
+          <label>Language<select id="language"><option value="en">English</option><option value="or">ଓଡ଼ିଆ</option><option value="hi">हिन्दी</option></select></label>
+        </div>
+        <div class="label-row"><label for="wish">Your message</label><button id="suggest" type="button" class="text-button"><svg class="icon"><use href="#shuffle"/></svg>Another wish</button></div>
+        <textarea id="wish" required dir="auto" maxlength="240" rows="4" placeholder="Write your New Year wish…"></textarea>
+        <div class="message-info"><span id="suggestHint" role="status"></span><output id="count" for="wish"></output></div>
+        <button class="primary full" type="submit">Preview wish<svg class="icon arrow"><use href="#arrow"/></svg></button>
+        <p class="note">Anyone with the link can read your wish.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="share" aria-labelledby="shareTitle">
+    <div class="sheet">
+      <button class="close circle" aria-label="Close sharing" data-close><svg class="icon"><use href="#close"/></svg></button>
+      <div class="eyebrow"><svg><use href="#mark"/></svg>New Year 2027</div>
+      <h2 id="shareTitle">Your wish is ready</h2>
+      <p class="summary">Send the link to share the music and fireworks.</p>
+      <div id="shareButtons">
+        <button id="wa" class="primary full"><svg class="icon"><use href="#whatsapp"/></svg>Share on WhatsApp</button>
+        <button id="copy" class="glass full"><svg class="icon"><use href="#link"/></svg><span>Copy link</span></button>
+        <button id="more" class="glass full" hidden><svg class="icon"><use href="#send"/></svg>More sharing options</button>
+      </div>
+      <p id="localNotice" class="summary" hidden>Publish this folder on GitHub Pages to share a live link. Use a local server to test image downloads.</p>
+      <label id="manualCopy" hidden>Copy your link<input id="linkField" readonly></label>
+      <button id="download" class="glass full"><svg class="icon"><use href="#save"/></svg><span>Save image</span></button>
+      <p id="shareStatus" role="status" hidden></p>
+      <button id="again" class="text-button">Make another wish<svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="privacyModal" aria-labelledby="privacyTitle">
+    <div class="sheet">
+      <button class="close circle" aria-label="Close privacy settings" data-close><svg class="icon"><use href="#close"/></svg></button>
+      <h2 id="privacyTitle">Your privacy</h2>
+      <p class="summary">Your wish is stored in its link. Anyone who has the link can read or forward it. Avoid adding private details.</p>
+      <p class="summary">If you allow it, this site uses Google Analytics cookies to count visits and actions like creating a wish. We leave names, messages and wish links out of analytics events.</p>
+      <button id="allow" class="glass full">Allow analytics</button>
+      <button id="deny" class="glass full">Keep analytics off</button>
+    </div>
+  </dialog>
+  <aside id="consent" hidden aria-label="Analytics choice">
+    <p>Allow Google Analytics cookies to count visits and interactions? <button id="details">Details</button></p>
+    <div><button id="skip">No thanks</button><button id="accept">Allow</button></div>
+  </aside>
+  <div id="notice" role="status" hidden></div>
+  <audio id="music" loop preload="none" src="assets/audio/starlight.mp3"></audio>
+  <audio id="boom" preload="none" src="assets/audio/bloom.mp3"></audio>
+</body>
+</html>
